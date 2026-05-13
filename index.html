@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Kirill Portfolio</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Inter',sans-serif;
+    background:#0d0d0d;
+    color:white;
+    overflow-x:hidden;
+}
+
+/* ===== BACKGROUND ===== */
+
+.bg{
+    position:fixed;
+    width:100%;
+    height:100%;
+    z-index:-10;
+    overflow:hidden;
+}
+
+.circle{
+    position:absolute;
+    border-radius:50%;
+    filter:blur(120px);
+}
+
+.circle1{
+    width:500px;
+    height:500px;
+    background:#6c63ff55;
+    top:-150px;
+    left:-100px;
+}
+
+.circle2{
+    width:400px;
+    height:400px;
+    background:#00d0ff33;
+    bottom:-100px;
+    right:-100px;
+}
+
+/* ===== NAVBAR ===== */
+
+nav{
+    width:100%;
+    padding:25px 8%;
+    position:fixed;
+    top:0;
+    left:0;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    z-index:1000;
+    backdrop-filter:blur(15px);
+    background:rgba(0,0,0,0.2);
+    border-bottom:1px solid rgba(255,255,255,0.05);
+}
+
+.logo{
+    font-size:28px;
+    font-weight:900;
+    letter-spacing:2px;
+}
+
+nav ul{
+    display:flex;
+    gap:30px;
+    list-style:none;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    transition:0.3s;
+}
+
+nav a:hover{
+    color:#6c63ff;
+}
+
+/* ===== HERO ===== */
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    text-align:center;
+    padding:0 20px;
+}
+
+.hero h1{
+    font-size:100px;
+    font-weight:900;
+    line-height:1;
+    background:linear-gradient(90deg,#fff,#6c63ff);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.hero p{
+    margin-top:25px;
+    color:#aaa;
+    font-size:24px;
+    max-width:700px;
+}
+
+.buttons{
+    margin-top:40px;
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.btn{
+    padding:16px 35px;
+    border-radius:18px;
+    text-decoration:none;
+    color:white;
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.1);
+    backdrop-filter:blur(10px);
+    transition:0.4s;
+}
+
+.btn:hover{
+    transform:translateY(-5px);
+    background:#6c63ff;
+    box-shadow:0 0 30px #6c63ff88;
+}
+
+/* ===== SECTION ===== */
+
+section{
+    padding:120px 8%;
+}
+
+.section-title{
+    font-size:50px;
+    margin-bottom:50px;
+    font-weight:800;
+}
+
+/* ===== ABOUT ===== */
+
+.about{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:50px;
+    align-items:center;
+}
+
+.about-text{
+    font-size:20px;
+    color:#bbb;
+    line-height:1.8;
+}
+
+.about-card{
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:30px;
+    padding:40px;
+    backdrop-filter:blur(15px);
+}
+
+/* ===== SKILLS ===== */
+
+.skills-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:30px;
+}
+
+.skill{
+    padding:40px;
+    border-radius:25px;
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.08);
+    transition:0.4s;
+    backdrop-filter:blur(15px);
+}
+
+.skill:hover{
+    transform:translateY(-10px);
+    border-color:#6c63ff;
+    box-shadow:0 0 25px #6c63ff55;
+}
+
+.skill h3{
+    margin-bottom:15px;
+    font-size:28px;
+}
+
+/* ===== PROJECTS ===== */
+
+.projects-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:35px;
+}
+
+.project{
+    overflow:hidden;
+    border-radius:30px;
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.08);
+    transition:0.4s;
+}
+
+.project:hover{
+    transform:translateY(-10px);
+    box-shadow:0 0 35px #6c63ff55;
+}
+
+.project img{
+    width:100%;
+    height:250px;
+    object-fit:cover;
+}
+
+.project-content{
+    padding:30px;
+}
+
+.project h3{
+    margin-bottom:15px;
+    font-size:28px;
+}
+
+.project p{
+    color:#aaa;
+    line-height:1.6;
+}
+
+/* ===== CONTACT ===== */
+
+.contact{
+    text-align:center;
+}
+
+.contact p{
+    color:#aaa;
+    margin-top:20px;
+    font-size:20px;
+}
+
+.socials{
+    margin-top:40px;
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+/* ===== FOOTER ===== */
+
+footer{
+    text-align:center;
+    padding:40px;
+    color:#777;
+}
+
+/* ===== ANIMATION ===== */
+
+.reveal{
+    opacity:0;
+    transform:translateY(80px);
+    transition:1s;
+}
+
+.reveal.active{
+    opacity:1;
+    transform:translateY(0);
+}
+
+/* ===== MOBILE ===== */
+
+@media(max-width:900px){
+
+.hero h1{
+    font-size:60px;
+}
+
+.hero p{
+    font-size:18px;
+}
+
+.about{
+    grid-template-columns:1fr;
+}
+
+.section-title{
+    font-size:38px;
+}
+
+nav ul{
+    display:none;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="bg">
+    <div class="circle circle1"></div>
+    <div class="circle circle2"></div>
+</div>
+
+<!-- NAVBAR -->
+
+<nav>
+
+<div class="logo">KIRILL</div>
+
+<ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+</ul>
+
+</nav>
+
+<!-- HERO -->
+
+<section class="hero">
+
+<h1>KIRILL</h1>
+
+<p>
+Frontend Developer & Creative Web Designer.
+Создаю современные, стильные и анимированные сайты.
+</p>
+
+<div class="buttons">
+    <a href="#projects" class="btn">Мои проекты</a>
+    <a href="#contact" class="btn">Связаться</a>
+</div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section id="about">
+
+<h2 class="section-title reveal">About Me</h2>
+
+<div class="about">
+
+<div class="about-text reveal">
+Я занимаюсь созданием современных сайтов с красивым UI,
+анимациями и адаптивным дизайном.
+
+Мне нравится создавать минималистичные и futuristic
+интерфейсы которые выглядят дорого и современно.
+</div>
+
+<div class="about-card reveal">
+<h3>Почему выбирают меня</h3>
+
+<br>
+
+<p>✔ Современный UI/UX</p>
+<p>✔ Адаптивный дизайн</p>
+<p>✔ Плавные анимации</p>
+<p>✔ Чистый код</p>
+<p>✔ Быстрая загрузка</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- SKILLS -->
+
+<section id="skills">
+
+<h2 class="section-title reveal">Skills</h2>
+
+<div class="skills-grid">
+
+<div class="skill reveal">
+<h3>HTML</h3>
+<p>Современная структура и семантика.</p>
+</div>
+
+<div class="skill reveal">
+<h3>CSS</h3>
+<p>Glassmorphism, animations, responsive.</p>
+</div>
+
+<div class="skill reveal">
+<h3>JavaScript</h3>
+<p>Интерактивность и динамика сайта.</p>
+</div>
+
+<div class="skill reveal">
+<h3>UI/UX</h3>
+<p>Красивый и удобный интерфейс.</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- PROJECTS -->
+
+<section id="projects">
+
+<h2 class="section-title reveal">Projects</h2>
+
+<div class="projects-grid">
+
+<div class="project reveal">
+
+<img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085" alt="">
+
+<div class="project-content">
+
+<h3>Modern Website</h3>
+
+<p>
+Современный landing page с анимациями и premium дизайном.
+</p>
+
+</div>
+
+</div>
+
+<div class="project reveal">
+
+<img src="https://images.unsplash.com/photo-1518770660439-4636190af475" alt="">
+
+<div class="project-content">
+
+<h3>Creative Portfolio</h3>
+
+<p>
+Креативное портфолио в минималистичном futuristic стиле.
+</p>
+
+</div>
+
+</div>
+
+<div class="project reveal">
+
+<img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6" alt="">
+
+<div class="project-content">
+
+<h3>UI Concept</h3>
+
+<p>
+Интерфейс с современными hover и scroll эффектами.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact" class="contact">
+
+<h2 class="section-title reveal">Contact</h2>
+
+<p class="reveal">
+Готов к новым проектам и интересным идеям.
+</p>
+
+<div class="socials reveal">
+
+<a href="#" class="btn">Telegram</a>
+<a href="#" class="btn">GitHub</a>
+<a href="#" class="btn">Instagram</a>
+
+</div>
+
+</section>
+
+<footer>
+© 2026 Kirill Portfolio
+</footer>
+
+<script>
+
+window.addEventListener('scroll', reveal);
+
+function reveal(){
+
+const reveals = document.querySelectorAll('.reveal');
+
+for(let i = 0; i < reveals.length; i++){
+
+    const windowHeight = window.innerHeight;
+    const elementTop = reveals[i].getBoundingClientRect().top;
+    const elementVisible = 100;
+
+    if(elementTop < windowHeight - elementVisible){
+        reveals[i].classList.add('active');
+    }
+
+}
+
+}
+
+reveal();
+
+</script>
+
+</body>
+</html>
